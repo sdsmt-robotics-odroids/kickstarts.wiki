@@ -1,6 +1,6 @@
-### Creating ARM installation media from an Anaconda Kickstart
+## Creating ARM installation media
 
-## Prerequisites
+### Prerequisites
 1. An `armv7hl` machine running Fedora 21 or later
 2. Adequate disk space to create the image (at least 2GB, sometimes more)
 3. Network connection to the `odroid-xu` package repository
@@ -9,8 +9,9 @@
    - `anaconda`
    - `lorax`
 
-## Specifications
+### Specifications
 Applies to all kickstarts in this repo unless otherwise noted.
+
 1. No configured swap space
 2. Single `vfat` partition of size 31MB for boot.ini
 3. Single `ext4` partition for rootfs
@@ -18,19 +19,17 @@ Applies to all kickstarts in this repo unless otherwise noted.
 5. Default CPU governor is `performance`
 6. Time synchronization is disabled
 
-## Creating the image
+### Creating the image
 ```
 livemedia-creator --ks=<path to kickstart> --image-name=<name of image file> --tmp=<path to output dir> --keep-image --make-disk --no-virt
 ```
-
 For example, to make a Fedora Minimal image for ODROID-XU:
 ```
 livemedia-creator --ks=odroid-xu-minimal-ks.cfg --image-name=f21-minimal-odroid-xu.img --tmp=/root --keep-image --make-disk --no-virt
 ```
-
 The resulting image will be ready to deploy when `livemedia-creator` completes.
 
-## Notes:
+### Notes:
 - Unfortunately, you'll need `sudo` access to the machine.
 - You may see a message that says that there is `Not enough space in filesystems for the current software selection`. The kickstarts are designed to have *just enough* room to fit the packages in the list so we have smaller images to distribute. If the installation really does run out of disk space, you'll know it...
 - This process can take at least 20 minutes, depending on the system's disk I/O performance.
