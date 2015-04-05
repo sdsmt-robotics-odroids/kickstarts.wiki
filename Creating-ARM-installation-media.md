@@ -1,5 +1,3 @@
-## Creating ARM installation media
-
 ### Prerequisites
 1. An `armv7hl` machine running Fedora 21 or later
 2. Adequate disk space to create the image (at least 2GB, sometimes more)
